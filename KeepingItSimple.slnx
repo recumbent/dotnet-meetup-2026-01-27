@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BulkUpdate/BulkUpdate.fsproj" />
+  <Project Path="HelloWorldApp/HelloWorldApp.fsproj" />
+  <Project Path="KeepingItSimple.AppHost/KeepingItSimple.AppHost.csproj" />
+  <Project Path="KeepingItSimple.ServiceDefaults/KeepingItSimple.ServiceDefaults.csproj" />
+</Solution>
