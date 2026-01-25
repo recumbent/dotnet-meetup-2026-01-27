@@ -1,12 +1,18 @@
+using Microsoft.Extensions.Configuration;
+
 var builder = DistributedApplication.CreateBuilder(args);
+
+builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+{
+    ["AppHost:BrowserToken"] = "",
+});
 
 string currentDirectory = Directory.GetCurrentDirectory();
 string dataFolderPath = Path.Combine(currentDirectory, "data");
 
-Console.WriteLine($"Data folder path: {dataFolderPath}");
-
 var mongoDB = builder.AddMongoDB("mongoDB")
    .WithInitFiles(dataFolderPath)
+   .WithLifetime(ContainerLifetime.Persistent);
    ;
 
 builder.AddProject<Projects.BulkUpdate>("BulkUpdate")

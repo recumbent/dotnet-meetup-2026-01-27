@@ -1,0 +1,170 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "03.LoadFromMongoDB",
+  "description": "Load data from MongoDB",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mktsijxi-bpyw",
+      "title": "Clean start",
+      "steps": [
+        {
+          "action": "closeAll"
+        },
+        {
+          "action": "deleteFile",
+          "path": "BulkUpdate/Program.fs"
+        },
+        {
+          "action": "copy",
+          "path": ".demo/program-files/Program.fs.005",
+          "dest": "BulkUpdate/Program.fs",
+          "overwrite": true
+        },
+        {
+          "action": "open",
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktsydfm-tsbm",
+      "title": "Load MongoDB in AppHost",
+      "steps": [
+        {
+          "action": "highlight",
+          "position": "14:15",
+          "highlightWholeLine": true,
+          "path": "KeepingItSimple.AppHost/AppHost.cs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktt2h7i-nlm3",
+      "title": "Load Data",
+      "steps": [
+        {
+          "action": "open",
+          "path": "KeepingItSimple.AppHost/data/mongo-init.js"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktt48fi-5myx",
+      "title": "Open sample data",
+      "steps": [
+        {
+          "action": "open",
+          "path": "KeepingItSimple.AppHost/data/Product/kiss-demo-product.json"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktsznzj-bpnw",
+      "title": "Use in BulkUpdate application",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "KeepingItSimple.AppHost/AppHost.cs",
+          "position": "19:20",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mkttcbje-wsqr",
+      "title": "New content",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "    let productRow product =\n        _li\n            []\n            [ _text $\"{product.Id} - {product.Name}\" ]\n\n    let productList products =\n        _ul\n            []\n            (products |> List.map productRow)",
+          "position": "88:91",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "position": "88:96",
+          "highlightWholeLine": true,
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktthn73-izu8",
+      "title": "New Handler",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "let rootHandler db : HttpHandler =\n    fun ctx ->\n        let products = ProductCollection.loadPage db  \"\" 1\n        let content = View.productList products\n        Response.ofHtml (View.page content) ctx",
+          "position": "98:109",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "100",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mkttkf9x-ul2h",
+      "title": "New Handler (Copy)",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "101",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mkttl4k0-378o",
+      "title": "Boilerplate",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "let builder = WebApplication.CreateBuilder()\nbuilder.AddServiceDefaults() |> ignore\n\nlet connectionString = builder.Configuration.GetConnectionString(\"mongoDB\")\nlet databaseName = \"kiss_demo\"\n\nlet mongoClientSettings = MongoClientSettings.FromConnectionString(connectionString)\n\n// Set up MongoDB for Open Telemetry\nlet options = new InstrumentationOptions(CaptureCommandText = true)\n\nlet configurator (cb: Core.Configuration.ClusterBuilder) =\n    cb.Subscribe(new DiagnosticsActivityEventSubscriber(options)) |> ignore\n\nmongoClientSettings.ClusterConfigurator <- Action<Core.Configuration.ClusterBuilder>(configurator)\n\nlet client = new MongoClient(mongoClientSettings)\n\nlet database = client.GetDatabase(databaseName)\n\nlet wapp = builder.Build()",
+          "position": "104",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        get \"/\" (rootHandler database)",
+          "position": "128:129",
+          "highlightWholeLine": true
+        }
+      ],
+      "description": "Add a lot of stuff to make this all work"
+    },
+    {
+      "id": "demo-mktuam21-8z4a",
+      "title": "Run bulk update",
+      "steps": [
+        {
+          "action": "openTerminal",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "aspire run",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for aspire"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:17060/",
+          "openInVSCode": false
+        }
+      ]
+    }
+  ]
+}
