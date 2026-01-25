@@ -74,19 +74,28 @@ module View =
                 body content
             ]
 
-    let hello () =
+    let hello name =
         _h1
             []
-            [ _text $"Hello World!" ]
+            [ _text $"Hello {name}!" ]
 
 let rootHandler: HttpHandler =
     fun ctx ->
-        let content = View.hello ()
+        let content = View.hello "World"
+        Response.ofHtml (View.page content) ctx
+
+let nameHandler   =
+    fun ctx ->
+        let r = Request.getRoute ctx
+        let name = r.GetString "name"
+
+        let content = View.hello name
         Response.ofHtml (View.page content) ctx
 
 let endpoints = 
     [
         get "/" (rootHandler)
+        get "/hello/{name}" (nameHandler)
     ]
 
 let wapp = WebApplication.Create()

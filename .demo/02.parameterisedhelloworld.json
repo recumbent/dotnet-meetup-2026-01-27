@@ -1,0 +1,137 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "02.ParameterisedHelloWorld",
+  "description": "Make the hellow world a bit more interesting",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mktriite-6p2y",
+      "title": "Reset to known",
+      "steps": [
+        {
+          "action": "closeAll"
+        },
+        {
+          "action": "deleteFile",
+          "path": "HelloWorldApp/Program.fs"
+        },
+        {
+          "action": "copy",
+          "path": ".demo/program-files/Program.fs.004",
+          "dest": "HelloWorldApp/Program.fs",
+          "overwrite": true
+        },
+        {
+          "action": "open",
+          "path": "HelloWorldApp/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktrlzyr-bzx6",
+      "title": "Parameterise Hello",
+      "steps": [
+        {
+          "action": "replace",
+          "content": "    let hello name =",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "77",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "content": "            [ _text $\"Hello {name}!\" ]",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "80",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktrpgrd-vczx",
+      "title": "Update handlers",
+      "steps": [
+        {
+          "action": "replace",
+          "content": "        let content = View.hello \"World\"",
+          "position": "84",
+          "highlightWholeLine": true,
+          "path": "HelloWorldApp/Program.fs"
+        },
+        {
+          "action": "insert",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "\nlet nameHandler   =\n    fun ctx ->\n        let r = Request.getRoute ctx\n        let name = r.GetString \"name\"\n\n        let content = View.hello name\n        Response.ofHtml (View.page content) ctx\n",
+          "position": "86",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktrsh02-cnup",
+      "title": "Add new route",
+      "steps": [
+        {
+          "action": "replace",
+          "content": "        get \"/hello/{name}\" (nameHandler)\n    ]",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "98",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "98",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktrvpet-v8ut",
+      "title": "Hightlight use of parameter from route",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "89:90",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktqsxug-rodc",
+      "title": "Run Parameterised Hello World",
+      "steps": [
+        {
+          "action": "save"
+        },
+        {
+          "action": "openTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "dotnet run --project .\\HelloWorldApp",
+          "terminalId": "Run"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:5001"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktqt0xj-4ylt",
+      "title": "Close browser",
+      "steps": [
+        {
+          "action": "closeTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "close"
+        }
+      ]
+    }
+  ]
+}
