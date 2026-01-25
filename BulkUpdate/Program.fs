@@ -20,6 +20,15 @@ module View =
         |> List.iter (fun s -> sb.Append(s) |> ignore)
         sb.ToString()
 
+    let dropDownList name items =
+        _select
+            [
+                _id_ name
+                _name_ name
+            ]
+            (items
+             |> List.map (fun item -> _option [ _value_ item ] [ _text item ]))
+
     let head () =
         _head
             []
@@ -122,8 +131,7 @@ module View =
             ]
 
     let productList products =
-
-            (products |> List.map productRow)
+        (products |> List.map productRow)
 
     let nextPageLink page =
         _button
@@ -135,13 +143,40 @@ module View =
             ]
             [ _text $"Load more {page}" ]
 
+    let updateField fieldName items =
+        _div
+            [ _class_ "" ]
+            [
+                dropDownList fieldName items
+                _button
+                    [
+                        Hx.post $"/update-{fieldName}"
+                        Hx.targetCss "#update-form"
+                        Hx.swapOuterHtml
+                        Hx.confirm $"Update the {fieldName} for the selected products?"
+                        _typeButton_
+                    ]
+                    [ _text $"Update {fieldName}" ]
+            ]
+
     let productPage page products =
         let productList = productList products
-        let content =
-            _div
-                []
-                (productList @ [ (nextPageLink (page + 1)) ])
-        content
+        let content = productList @ [ (nextPageLink (page + 1)) ]
+
+        let updateElements = 
+            [
+                updateField "team" KeepItSimple.Data.teams
+                _hr []
+                updateField "colour" KeepItSimple.Data.colours
+                _hr []
+            ]
+
+        let form =
+            _form
+                [ _id_ "update-form" ]
+                (updateElements @ content)
+
+        form
 
 let rootHandler db : HttpHandler =
     fun ctx ->
@@ -163,6 +198,25 @@ let pageHandler db : HttpHandler =
             ]
                 
         Response.ofHtmlString (View.renderNodes content) ctx
+
+let updateHandler db field updateFunction : HttpHandler =
+    fun ctx ->
+        task {
+            let! f = Request.getForm ctx
+
+            let target = f.GetString field
+
+            let kv = f.AsKeyValues()
+            let productsToUpdate = kv |> List.filter (fun (key, _) -> key.StartsWith("product"))
+            let ids = productsToUpdate |> List.map (fun (_, v) -> v.AsString())
+
+            do! updateFunction db target ids
+
+            // Reload first page after update
+            let products = ProductCollection.loadPage db "" 1
+            let form = View.productPage 1 products
+            return Response.ofHtml form ctx
+        }
 
 let builder = WebApplication.CreateBuilder()
 builder.AddServiceDefaults() |> ignore
@@ -190,6 +244,8 @@ let endpoints =
     [
         get "/" (rootHandler database)
         get "/page/{page:int}" (pageHandler database)
+        post "/update-team" (updateHandler database "team" ProductCollection.updateTeam)
+        post "/update-colour" (updateHandler database "colour" ProductCollection.updateColour)
     ]
 
 wapp

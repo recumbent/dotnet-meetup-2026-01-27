@@ -1,0 +1,328 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "05.ActuallyUpdateThings",
+  "description": "Demos 10 & 11 by original count",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mktxqzo3-h85t",
+      "title": "Clean Start",
+      "steps": [
+        {
+          "action": "closeAll"
+        },
+        {
+          "action": "deleteFile",
+          "path": "BulkUpdate/Program.fs"
+        },
+        {
+          "action": "copy",
+          "path": ".demo/program-files/Program.fs.010",
+          "dest": "BulkUpdate/Program.fs",
+          "overwrite": true
+        },
+        {
+          "action": "open",
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktxubtc-6off",
+      "title": "Add drop down list helper",
+      "steps": [
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "\n    let dropDownList name items =\n        _select\n            [\n                _id_ name\n                _name_ name\n            ]\n            (items\n             |> List.map (fun item -> _option [ _value_ item ] [ _text item ]))\n",
+          "position": "22",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "29:30",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktxy8ro-xrwb",
+      "title": "Add Update panel",
+      "steps": [
+        {
+          "action": "insert",
+          "content": "\n    let updateTeam =\n        _div\n            [ _class_ \"\" ]\n            [\n                dropDownList \"team\" KeepItSimple.Data.teams\n                _button\n                    [\n                        Hx.post \"/update-team\"\n                        Hx.targetCss \"#update-form\"\n                        Hx.swapOuterHtml\n                        Hx.confirm \"Update the team for the selected products?\"\n                        _typeButton_\n                    ]\n                    [ _text \"Update Team\" ]\n            ]\n",
+          "path": "BulkUpdate/Program.fs",
+          "position": "145",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "150",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mkty1osd-hyjh",
+      "title": "Show button",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "151",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mkty25ng-7s5d",
+      "title": "Show Post",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "153:154",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyspef-il0b",
+      "title": "Show confirm",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "156",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mkty5uu4-za12",
+      "title": "Add form to page",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        let content = productList @ [ (nextPageLink (page + 1)) ]\n\n        let updateElements = \n            [\n                updateTeam\n                _hr []\n            ]\n\n        let form =\n            _form\n                [ _id_ \"update-form\" ]\n                (updateElements @ content)\n\n        form",
+          "position": "164:168",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "position": "166:170",
+          "highlightWholeLine": true,
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mkty9iog-4vre",
+      "title": "Show Form",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "172:175",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyb696-k7nt",
+      "title": "Add Update Handler",
+      "steps": [
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "\nlet updateTeamHandler db : HttpHandler =\n    fun ctx ->\n        task {\n            let! f = Request.getForm ctx\n\n            let targetTeam = f.GetString \"team\"\n\n            let kv = f.AsKeyValues()\n            let productsToUpdate = kv |> List.filter (fun (key, _) -> key.StartsWith(\"product\"))\n            let ids = productsToUpdate |> List.map (fun (_, v) -> v.AsString())\n\n            do! ProductCollection.updateTeam db targetTeam ids\n\n            // Reload first page after update\n            let products = ProductCollection.loadPage db  \"\" 1\n            let form = View.productPage 1 products\n            return Response.ofHtml form ctx\n        }\n",
+          "position": "199",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "202",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyfiwq-uuby",
+      "title": "Show getting form",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "203:205",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyh632-ddeh",
+      "title": "Show IDs",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "207:209",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyjcw1-o3ns",
+      "title": "Show Update",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "211",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyk74g-fs7e",
+      "title": "Show reload",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "213:216",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyp1bi-c2px",
+      "title": "Add route",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        get \"/page/{page:int}\" (pageHandler database)\n        post \"/update-team\" (updateTeamHandler database)",
+          "position": "244",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktynjd2-u85u",
+      "title": "Run update",
+      "steps": [
+        {
+          "action": "openTerminal",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "aspire run",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for aspire"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:17060/",
+          "openInVSCode": false
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyww4x-5tz8",
+      "title": "Change to update field",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "    let updateField fieldName items =\n        _div\n            [ _class_ \"\" ]\n            [\n                dropDownList fieldName items\n                _button\n                    [\n                        Hx.post $\"/update-{fieldName}\"\n                        Hx.targetCss \"#update-form\"\n                        Hx.swapOuterHtml\n                        Hx.confirm $\"Update the {fieldName} for the selected products?\"\n                        _typeButton_\n                    ]\n                    [ _text $\"Update {fieldName}\" ]\n            ]",
+          "position": "146:160",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "position": "146",
+          "highlightWholeLine": true,
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktyyvz5-xf6v",
+      "title": "Update product page",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "                updateField \"team\" KeepItSimple.Data.teams\n                _hr []\n                updateField \"colour\" KeepItSimple.Data.colours\n                _hr []",
+          "position": "168:169",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktz1yv1-f2x3",
+      "title": "Change update handler",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "let updateHandler db field updateFunction : HttpHandler =\n    fun ctx ->\n        task {\n            let! f = Request.getForm ctx\n\n            let target = f.GetString field\n\n            let kv = f.AsKeyValues()\n            let productsToUpdate = kv |> List.filter (fun (key, _) -> key.StartsWith(\"product\"))\n            let ids = productsToUpdate |> List.map (fun (_, v) -> v.AsString())\n\n            do! updateFunction db target ids\n\n            // Reload first page after update\n            let products = ProductCollection.loadPage db 1\n            let form = View.productPage 1 \"\" products\n            return Response.ofHtml form ctx\n        }",
+          "position": "202:219",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktz4yyy-pgda",
+      "title": "Update endpoints",
+      "steps": [
+        {
+          "action": "replace",
+          "content": "        post \"/update-team\" (updateHandler database \"team\" ProductCollection.updateTeam)\n        post \"/update-colour\" (updateHandler database \"colour\" ProductCollection.updateColour)",
+          "path": "BulkUpdate/Program.fs",
+          "position": "247",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "248,63:248,93",
+          "highlightWholeLine": false
+        }
+      ]
+    },
+    {
+      "id": "demo-mktza27z-syt6",
+      "title": "Run update again",
+      "steps": [
+        {
+          "action": "openTerminal",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "aspire run",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for aspire"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:17060/",
+          "openInVSCode": false
+        }
+      ]
+    }
+  ]
+}
