@@ -1,0 +1,180 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "Hello World",
+  "description": "First steps",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mktlz8u5-jgtn",
+      "title": "Create a web application",
+      "steps": [
+        {
+          "action": "deleteFile",
+          "path": "HelloWorldApp/Program.fs"
+        },
+        {
+          "action": "copy",
+          "path": ".demo/program-files/Program.fs.001",
+          "dest": "HelloWorldApp/Program.fs",
+          "overwrite": true
+        },
+        {
+          "action": "open",
+          "path": "HelloWorldApp/Program.fs"
+        },
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "5",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktmtu3h-xgku",
+      "title": "With an endpoint",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "9",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktmvn0t-60n1",
+      "title": "Run Hello World",
+      "steps": [
+        {
+          "action": "save"
+        },
+        {
+          "action": "openTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "dotnet clean",
+          "terminalId": "Run"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "dotnet run --project .\\HelloWorldApp",
+          "terminalId": "Run"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:5001"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktn2gu2-bbp7",
+      "title": "Close browser",
+      "steps": [
+        {
+          "action": "closeTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "close"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktnzrmm-erol",
+      "title": "Demo 5",
+      "steps": [
+        {
+          "action": "write",
+          "content": "open Falco.Markup\n",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "2,0",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "insert",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "5,0",
+          "content": "\nmodule View =\n    let page () =\n        _html\n            [ _lang_ \"en\" ]\n            [ _body\n                  []\n                  [\n                      _h1\n                          []\n                          [ _text \"Hello World!\" ]\n                  ]\n            ]\n",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "position": "7:17",
+          "highlightWholeLine": true,
+          "path": "HelloWorldApp/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktoep36-smst",
+      "title": "Demo 6",
+      "steps": [
+        {
+          "action": "insert",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "\nlet rootHandler: HttpHandler = fun ctx -> Response.ofHtml (View.page ()) ctx\n",
+          "position": "18",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktokzxf-3vlo",
+      "title": "Demo 7",
+      "steps": [
+        {
+          "action": "insert",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "\nlet endpoints = \n    [\n        get \"/\" (rootHandler)\n    ]\n",
+          "position": "20",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "wapp\n    .UseRouting()\n    .UseFalco(endpoints)\n    .Run(Response.ofPlainText \"Not found\")",
+          "position": "28:32",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktour6h-ui1g",
+      "title": "Run Hello World",
+      "steps": [
+         {
+          "action": "save"
+        },
+        {
+          "action": "openTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "dotnet run --project .\\HelloWorldApp",
+          "terminalId": "Run"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:5001"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktoutby-g0ix",
+      "title": "Close browser",
+      "steps": [
+        {
+          "action": "closeTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "close"
+        }
+      ]
+    }
+  ]
+}
