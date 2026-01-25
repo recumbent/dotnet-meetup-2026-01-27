@@ -8,6 +8,7 @@ open Microsoft.Extensions.Configuration
 open Microsoft.Extensions.Hosting
 open MongoDB.Driver
 open MongoDB.Driver.Core.Extensions.DiagnosticSources
+open System.Threading.Tasks
 
 open KeepItSimple
 
@@ -136,7 +137,7 @@ module View =
     let nextPageLink page =
         _button
             [
-                Hx.get $"/page/{page}"
+                Hx.post $"/page/{page}"
                 Hx.targetThis
                 Hx.swapOuterHtml
                 _typeButton_
@@ -159,9 +160,51 @@ module View =
                     [ _text $"Update {fieldName}" ]
             ]
 
-    let productPage page products =
+    let filterInput filter =
+        _div
+            [ _class_ "filter-input" ]
+            [
+                _label
+                    [ _for_ "filter" ]
+                    [ _text "Filter: " ]
+                _input
+                    [
+                        _type_ "text"
+                        _id_ "filter"
+                        _name_ "filter"
+                        if not (String.IsNullOrEmpty filter) then
+                            _value_ filter
+                        else
+                            _placeholder_ "Enter filter query..."
+                    ]
+                _button
+                    [
+                        Hx.post "/filter"
+                        // TODO: This should just be the product list
+                        Hx.targetCss "#update-form"
+                        Hx.swapOuterHtml
+                        Hx.indicator "#filter-spinner"
+                        _typeButton_
+                    ]
+                    [ _text "Apply" ]
+                _img
+                    [
+                        _id_ "filter-spinner"
+                        _class_ "htmx-indicator"
+                        _src_ "/working.svg"
+                        _alt_ "Loading..."
+                    ]
+            ]
+
+    let productPage filter page products =
         let productList = productList products
         let content = productList @ [ (nextPageLink (page + 1)) ]
+
+        let filterElements =
+            [
+                filterInput filter
+                _hr []
+            ]
 
         let updateElements = 
             [
@@ -174,30 +217,34 @@ module View =
         let form =
             _form
                 [ _id_ "update-form" ]
-                (updateElements @ content)
+                (filterElements @ updateElements @ content)
 
         form
 
 let rootHandler db : HttpHandler =
     fun ctx ->
         let products = ProductCollection.loadPage db "" 1
-        let content = View.productPage 1 products
+        let content = View.productPage "" 1 products
         Response.ofHtml (View.page content) ctx
 
 let pageHandler db : HttpHandler =
     fun ctx ->
-        let r = Request.getRoute ctx
-        let page = r.GetInt "page"
+        task {
+            let r = Request.getRoute ctx
+            let page = r.GetInt "page"
+            let! f = Request.getForm ctx
+            let filter = f.GetString "filter"
 
-        let products = ProductCollection.loadPage db "" page
-        let content =
-            View.productList products
-            @
-            [
-                View.nextPageLink (page + 1)
-            ]
+            let products = ProductCollection.loadPage db filter page
+            let content =
+                View.productList products
+                @
+                [
+                    View.nextPageLink (page + 1)
+                ]
                 
-        Response.ofHtmlString (View.renderNodes content) ctx
+            return Response.ofHtmlString (View.renderNodes content) ctx
+        }
 
 let updateHandler db field updateFunction : HttpHandler =
     fun ctx ->
@@ -214,8 +261,20 @@ let updateHandler db field updateFunction : HttpHandler =
 
             // Reload first page after update
             let products = ProductCollection.loadPage db "" 1
-            let form = View.productPage 1 products
+            let form = View.productPage "" 1 products
             return Response.ofHtml form ctx
+        }
+
+let filterHandler db : HttpHandler =
+    fun ctx ->
+        task {
+            do! Task.Delay 1000 // Simulate processing time
+            let! f = Request.getForm ctx
+            let filter = (f.GetString "filter").Trim()
+            // Filter so reset to first page
+            let products = ProductCollection.loadPage db filter 1
+            let content = View.productPage filter 1 products
+            return Response.ofHtml content ctx
         }
 
 let builder = WebApplication.CreateBuilder()
@@ -243,9 +302,10 @@ let wapp = builder.Build()
 let endpoints =
     [
         get "/" (rootHandler database)
-        get "/page/{page:int}" (pageHandler database)
+        post "/page/{page:int}" (pageHandler database)
         post "/update-team" (updateHandler database "team" ProductCollection.updateTeam)
         post "/update-colour" (updateHandler database "colour" ProductCollection.updateColour)
+        post "/filter" (filterHandler database)
     ]
 
 wapp

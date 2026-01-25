@@ -1,0 +1,199 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "06.Filtering",
+  "description": "Show one last bit of clever",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mktzwphf-k4gc",
+      "title": "Clean Start",
+      "steps": [
+        {
+          "action": "closeAll"
+        },
+        {
+          "action": "deleteFile",
+          "path": "BulkUpdate/Program.fs"
+        },
+        {
+          "action": "copy",
+          "path": ".demo/program-files/Program.fs.012",
+          "dest": "BulkUpdate/Program.fs",
+          "overwrite": true
+        },
+        {
+          "action": "open",
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktzza36-hjhc",
+      "title": "Add filter input",
+      "steps": [
+        {
+          "action": "insert",
+          "content": "\n    let filterInput filter =\n        _div\n            [ _class_ \"filter-input\" ]\n            [\n                _label\n                    [ _for_ \"filter\" ]\n                    [ _text \"Filter: \" ]\n                _input\n                    [\n                        _type_ \"text\"\n                        _id_ \"filter\"\n                        _name_ \"filter\"\n                        if not (String.IsNullOrEmpty filter) then\n                            _value_ filter\n                        else\n                            _placeholder_ \"Enter filter query...\"\n                    ]\n                _button\n                    [\n                        Hx.post \"/filter\"\n                        // TODO: This should just be the product list\n                        Hx.targetCss \"#update-form\"\n                        Hx.swapOuterHtml\n                        Hx.indicator \"#filter-spinner\"\n                        _typeButton_\n                    ]\n                    [ _text \"Apply\" ]\n                _img\n                    [\n                        _id_ \"filter-spinner\"\n                        _class_ \"htmx-indicator\"\n                        _src_ \"/working.svg\"\n                        _alt_ \"Loading...\"\n                    ]\n            ]\n",
+          "path": "BulkUpdate/Program.fs",
+          "position": "161",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "position": "185",
+          "highlightWholeLine": true,
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mku03y5j-qg3q",
+      "title": "Highlight spinner image",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "189:195",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mku06kuk-44x2",
+      "title": "Update product page",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "    let productPage filter page products =",
+          "position": "198",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "\n        let filterElements =\n            [\n                filterInput filter\n                _hr []\n            ]\n",
+          "position": "201",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "                (filterElements @ updateElements @ content)",
+          "position": "219",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "219",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mku0dgk4-m88n",
+      "title": "Update use to include filter",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        let content = View.productPage \"\" 1 products",
+          "position": "226",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "let pageHandler db : HttpHandler =\n    fun ctx ->\n        task {\n            let r = Request.getRoute ctx\n            let page = r.GetInt \"page\"\n            let! f = Request.getForm ctx\n            let filter = f.GetString \"filter\"\n\n            let products = ProductCollection.loadPage db filter page\n            let content =\n                View.productList products\n                @\n                [\n                    View.nextPageLink (page + 1)\n                ]\n                \n            return Response.ofHtmlString (View.renderNodes content) ctx\n        }",
+          "position": "229:242",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "            let form = View.productPage \"\" 1 products",
+          "position": "263",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mku0nbbd-d370",
+      "title": "Add filter handler",
+      "steps": [
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "open System.Threading.Tasks\n",
+          "position": "11",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "\nlet filterHandler db : HttpHandler =\n    fun ctx ->\n        task {\n            do! Task.Delay 1000 // Simulate processing time\n            let! f = Request.getForm ctx\n            let filter = (f.GetString \"filter\").Trim()\n            // Filter so reset to first page\n            let products = ProductCollection.loadPage db filter 1\n            let content = View.productPage filter 1 products\n            return Response.ofHtml content ctx\n        }\n",
+          "position": "267",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "271",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mku0snzc-t7lb",
+      "title": "Show filter passed",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "275,58:275,63",
+          "highlightWholeLine": false
+        }
+      ]
+    },
+    {
+      "id": "demo-mku0w098-bdf0",
+      "title": "Show filter application",
+      "steps": [
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Product.fs",
+          "position": "20:26",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mku0yq2e-u4ld",
+      "title": "Update endpoints",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "                Hx.post $\"/page/{page}\"",
+          "position": "140",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        post \"/page/{page:int}\" (pageHandler database)",
+          "position": "305",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        post \"/filter\" (filterHandler database)\n    ]",
+          "position": "308",
+          "highlightWholeLine": true
+        }
+      ]
+    }
+  ]
+}
