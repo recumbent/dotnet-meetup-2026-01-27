@@ -1,5 +1,6 @@
 open System
 open Falco
+open Falco.Htmx
 open Falco.Markup
 open Falco.Routing
 open Microsoft.AspNetCore.Builder
@@ -11,10 +12,19 @@ open MongoDB.Driver.Core.Extensions.DiagnosticSources
 open KeepItSimple
 
 module View =
+    let renderNodes nodes =
+        let sb = new System.Text.StringBuilder()
+
+        nodes
+        |> List.map (fun node -> renderHtml node)
+        |> List.iter (fun s -> sb.Append(s) |> ignore)
+        sb.ToString()
+
     let head () =
         _head
             []
             [
+                _script [ _src_ HtmxScript.cdnSrc ] []
                 _link
                     [
                         _href_ "/css/site.css"
@@ -86,29 +96,51 @@ module View =
             ]
 
     let productRow product =
-        _li
-            []
-            [ _text $"{product.Id} - {product.Name}" ]
+        _div
+            [ _class_ "data-row" ]
+            [
+                _input
+                    [
+                        _type_ "checkbox"
+                        _name_ $"product_{product.Id}"
+                        _value_ $"{product.Id}"
+                        _class_ "item-checkbox"
+                    ]
+                _img
+                    [
+                        _src_ product.ImageUrl
+                        _alt_ "Product Image"
+                        _class_ "data-image"
+                    ]
+                _div
+                    [ _class_ "data-details" ]
+                    [
+                        _div [ _class_ "name" ] [ _text product.Name ] // 0, 0
+                        _div [ _class_ "team" ] [ _text $"Team: {product.Team}" ] // 0, 1
+                        _div [ _class_ "colour" ] [ _text $"Colour: {product.Colour}" ] // 0, 2
+                    ]
+            ]
 
     let productList products =
-        _ul
-            []
+
             (products |> List.map productRow)
 
     let nextPageLink page =
-        _a
-            [ _href_ $"/page/{page}" ]
-            [ _text $"Next Page ({page})" ]
+        _button
+            [
+                Hx.get $"/page/{page}"
+                Hx.targetThis
+                Hx.swapOuterHtml
+                _typeButton_
+            ]
+            [ _text $"Load more {page}" ]
 
     let productPage page products =
         let productList = productList products
         let content =
             _div
                 []
-                [
-                    productList
-                    nextPageLink (page + 1)
-                ]
+                (productList @ [ (nextPageLink (page + 1)) ])
         content
 
 let rootHandler db : HttpHandler =
@@ -123,8 +155,14 @@ let pageHandler db : HttpHandler =
         let page = r.GetInt "page"
 
         let products = ProductCollection.loadPage db "" page
-        let content = View.productPage page products
-        Response.ofHtml (View.page content) ctx
+        let content =
+            View.productList products
+            @
+            [
+                View.nextPageLink (page + 1)
+            ]
+                
+        Response.ofHtmlString (View.renderNodes content) ctx
 
 let builder = WebApplication.CreateBuilder()
 builder.AddServiceDefaults() |> ignore

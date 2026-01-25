@@ -1,0 +1,194 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "04.B.HTMXIfyBulkUpdate",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mktvqn75-tac0",
+      "title": "Clean Start",
+      "steps": [
+        {
+          "action": "closeAll"
+        },
+        {
+          "action": "deleteFile",
+          "path": "BulkUpdate/Program.fs"
+        },
+        {
+          "action": "copy",
+          "path": ".demo/program-files/Program.fs.008",
+          "dest": "BulkUpdate/Program.fs",
+          "overwrite": true
+        },
+        {
+          "action": "open",
+          "path": "BulkUpdate/Program.fs"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktvu5ce-3eky",
+      "title": "Add HTMX Script",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "open Falco.Htmx\nopen Falco.Markup",
+          "position": "3",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "content": "            [\n                _script [ _src_ HtmxScript.cdnSrc ] []",
+          "path": "BulkUpdate/Program.fs",
+          "position": "18",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "19",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktvyomk-re02",
+      "title": "Replace next page link",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "    let nextPageLink page =\n        _button\n            [\n                Hx.get $\"/page/{page}\"\n                Hx.targetThis\n                Hx.swapOuterHtml\n                _typeButton_\n            ]\n            [ _text $\"Load more {page}\" ]",
+          "position": "100:103",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "103:105",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktw4iiq-ihxq",
+      "title": "Update page handler",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "module View =\n    let renderNodes nodes =\n        let sb = new System.Text.StringBuilder()\n\n        nodes\n        |> List.map (fun node -> renderHtml node)\n        |> List.iter (fun s -> sb.Append(s) |> ignore)\n        sb.ToString()\n",
+          "position": "14",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "content": "        let content =\n            [\n                View.productList products\n                View.nextPageLink (page + 1)\n            ]\n                \n        Response.ofHtmlString (View.renderNodes content) ctx",
+          "path": "BulkUpdate/Program.fs",
+          "position": "141:142",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "147",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktwk3oa-tk6y",
+      "title": "Run with Load More",
+      "steps": [
+        {
+          "action": "openTerminal",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "aspire run",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for aspire"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:17060/",
+          "openInVSCode": false
+        }
+      ]
+    },
+    {
+      "id": "demo-mktwn3z8-4t5i",
+      "title": "Better product row",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "    let productRow product =\n        _div\n            [ _class_ \"data-row\" ]\n            [\n                _input\n                    [\n                        _type_ \"checkbox\"\n                        _name_ $\"product_{product.Id}\"\n                        _value_ $\"{product.Id}\"\n                        _class_ \"item-checkbox\"\n                    ]\n                _img\n                    [\n                        _src_ product.ImageUrl\n                        _alt_ \"Product Image\"\n                        _class_ \"data-image\"\n                    ]\n                _div\n                    [ _class_ \"data-details\" ]\n                    [\n                        _div [ _class_ \"name\" ] [ _text product.Name ] // 0, 0\n                        _div [ _class_ \"team\" ] [ _text $\"Team: {product.Team}\" ] // 0, 1\n                        _div [ _class_ \"colour\" ] [ _text $\"Colour: {product.Colour}\" ] // 0, 2\n                    ]\n            ]",
+          "position": "98:101",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktxhtu6-0drk",
+      "title": "Use better product row",
+      "steps": [
+        {
+          "action": "delete",
+          "path": "BulkUpdate/Program.fs",
+          "position": "125:126",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "                (productList @ [ (nextPageLink (page + 1)) ])",
+          "position": "143:146",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "content": "        let content =\n            View.productList products\n            @\n            [\n                View.nextPageLink (page + 1)\n            ]",
+          "position": "158:162",
+          "highlightWholeLine": true,
+          "path": "BulkUpdate/Program.fs"
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "158:163",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktxixnq-3vmy",
+      "title": "Run pretty product row",
+      "steps": [
+        {
+          "action": "openTerminal",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "aspire run",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for aspire"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:17060/",
+          "openInVSCode": false
+        }        
+      ]
+    }
+  ]
+}
