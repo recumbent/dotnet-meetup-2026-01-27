@@ -95,10 +95,35 @@ module View =
             []
             (products |> List.map productRow)
 
+    let nextPageLink page =
+        _a
+            [ _href_ $"/page/{page}" ]
+            [ _text $"Next Page ({page})" ]
+
+    let productPage page products =
+        let productList = productList products
+        let content =
+            _div
+                []
+                [
+                    productList
+                    nextPageLink (page + 1)
+                ]
+        content
+
 let rootHandler db : HttpHandler =
     fun ctx ->
         let products = ProductCollection.loadPage db "" 1
-        let content = View.productList products
+        let content = View.productPage 1 products
+        Response.ofHtml (View.page content) ctx
+
+let pageHandler db : HttpHandler =
+    fun ctx ->
+        let r = Request.getRoute ctx
+        let page = r.GetInt "page"
+
+        let products = ProductCollection.loadPage db "" page
+        let content = View.productPage page products
         Response.ofHtml (View.page content) ctx
 
 let builder = WebApplication.CreateBuilder()
@@ -126,6 +151,7 @@ let wapp = builder.Build()
 let endpoints =
     [
         get "/" (rootHandler database)
+        get "/page/{page:int}" (pageHandler database)
     ]
 
 wapp

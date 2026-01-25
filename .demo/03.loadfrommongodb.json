@@ -165,6 +165,76 @@
           "openInVSCode": false
         }
       ]
+    },
+    {
+      "id": "demo-mktupbko-cy4r",
+      "title": "Add product page",
+      "steps": [
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "\n    let nextPageLink page =\n        _a\n            [ _href_ $\"/page/{page}\" ]\n            [ _text $\"Next Page ({page})\" ]\n\n    let productPage page products =\n        let productList = productList products\n        let content =\n            _div\n                []\n                [\n                    productList\n                    nextPageLink (page + 1)\n                ]\n        content\n",
+          "position": "97",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktuu1eh-ipft",
+      "title": "Update Handlers",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        let content = View.productPage 1 products",
+          "position": "117",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "insert",
+          "path": "BulkUpdate/Program.fs",
+          "content": "\nlet pageHandler db : HttpHandler =\n    fun ctx ->\n        let r = Request.getRoute ctx\n        let page = r.GetInt \"page\"\n\n        let products = ProductCollection.loadPage db \"\" page\n        let content = View.productPage page products\n        Response.ofHtml (View.page content) ctx\n",
+          "position": "119",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktuxjzi-z2re",
+      "title": "Add route to endpoints and run",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "BulkUpdate/Program.fs",
+          "content": "        get \"/\" (rootHandler database)\n        get \"/page/{page:int}\" (pageHandler database)",
+          "position": "153",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "BulkUpdate/Program.fs",
+          "position": "154",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "openTerminal",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "aspire run",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for aspire"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:17060/",
+          "openInVSCode": false
+        }
+      ]
     }
   ]
 }
