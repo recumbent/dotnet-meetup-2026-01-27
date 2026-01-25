@@ -1,3 +1,4 @@
 {
-    "demoTime.defaultFileType": "json"
+    "demoTime.defaultFileType": "json",
+    "demoTime.insertTypingMode": "line-by-line"
 }

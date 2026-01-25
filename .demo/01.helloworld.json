@@ -145,7 +145,7 @@
       "id": "demo-mktour6h-ui1g",
       "title": "Run Hello World",
       "steps": [
-         {
+        {
           "action": "save"
         },
         {
@@ -165,6 +165,181 @@
     },
     {
       "id": "demo-mktoutby-g0ix",
+      "title": "Close browser",
+      "steps": [
+        {
+          "action": "closeTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "close"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktpltf5-f9z9",
+      "title": "Realistic Page 1",
+      "steps": [
+        {
+          "action": "write",
+          "content": "open System\n",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "1,0",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "insert",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "    let head () =\n        _head\n            []\n            [\n                _link\n                    [\n                        _href_ \"/css/site.css\"\n                        _rel_ \"stylesheet\"\n                    ]\n                _meta\n                    [\n                        _name_ \"viewport\"\n                        _content_ \"width=device-width, initial-scale=1\"\n                    ]\n            ]\n\n    let page () =",
+          "position": "8,0",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "8:22",
+          "highlightWholeLine": true
+        }
+      ],
+      "description": "Compose functions to template pages"
+    },
+    {
+      "id": "demo-mktpy1ub-9lho",
+      "title": "Realistic Page 2",
+      "steps": [
+        {
+          "action": "insert",
+          "content": "\n    let header () =\n        let timeString = DateTime.Now.ToString(\"HH:mm:ss\")\n        _header\n            [\n                _class_ \"site-header\"\n                _style_ \"display:flex; align-items:center; gap:12px; border-bottom:1px solid #ccc;\"\n            ]\n            [\n                _a\n                    [ _href_ \"/\" ]\n                    [\n                        _img\n                            [\n                                _id_ \"logo\"\n                                _class_ \"site-logo\"\n                                _src_ \"/logo.svg\"\n                                _alt_ \"Footy Logo\"\n                                _style_ \"height:48px; width:auto; display:block;\"\n                            ]\n                    ]\n                _div\n                    [\n                        _class_ \"site-title\"\n                        _style_ \"font-size:1.25rem; font-weight:700;\"\n                    ]\n                    [ _text $\"North East .NET {timeString}\" ]\n            ]\n",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "23",
+          "highlightWholeLine": true,
+          "insertTypingMode": "line-by-line"
+        },
+        {
+          "action": "insert",
+          "content": "\n    let footer =\n        _footer\n            [ _class_ \"footer\" ]\n            [\n                _hr []\n                _p [] [ _text $\"Demo footer\" ]\n            ]\n",
+          "position": "51",
+          "highlightWholeLine": true,
+          "path": "HelloWorldApp/Program.fs",
+          "insertTypingMode": "line-by-line"
+        }
+      ],
+      "description": "Header and Footer"
+    },
+    {
+      "id": "demo-mktq1r3h-furw",
+      "title": "Realistic Page 3",
+      "steps": [
+        {
+          "action": "insert",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "\n    let body content =\n        _body\n            []\n            [\n                header ()\n                content\n                footer\n            ]\n",
+          "position": "59",
+          "highlightWholeLine": true,
+          "insertTypingMode": "line-by-line"
+        },
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "64:66",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktq8eja-1w11",
+      "title": "Realistic Page 4",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "    let page content =",
+          "position": "69",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "replace",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "            [\n                head ()\n                body content\n            ]",
+          "position": "72:79",
+          "highlightWholeLine": true,
+          "insertTypingMode": "line-by-line"
+        },
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "74",
+          "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mktqk16g-8tbl",
+      "title": "Realistic Page 5",
+      "steps": [
+        {
+          "action": "insert",
+          "content": "\n    let hello () =\n        _h1\n            []\n            [ _text $\"Hello World!\" ]\n",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "76",
+          "highlightWholeLine": true,
+          "insertTypingMode": "line-by-line"
+        },
+        {
+          "action": "replace",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "let rootHandler: HttpHandler =\n    fun ctx ->\n        let content = View.hello ()\n        Response.ofHtml (View.page content) ctx",
+          "position": "82",
+          "highlightWholeLine": true
+        },
+        {
+          "action": "highlight",
+          "path": "HelloWorldApp/Program.fs",
+          "position": "84:85",
+          "highlightWholeLine": true
+        }
+      ],
+      "description": "Content as a function"
+    },
+    {
+      "id": "demo-mktqwebx-nufs",
+      "title": "Realistic Page 6",
+      "steps": [
+        {
+          "action": "replace",
+          "path": "HelloWorldApp/Program.fs",
+          "content": "    .Use(StaticFileExtensions.UseStaticFiles)\n    .UseFalco(endpoints)",
+          "position": "96",
+          "highlightWholeLine": true,
+          "insertTypingMode": "line-by-line"
+        }
+      ],
+      "description": "Use static"
+    },
+    {
+      "id": "demo-mktqsxug-rodc",
+      "title": "Run Realistic Hello World",
+      "steps": [
+        {
+          "action": "save"
+        },
+        {
+          "action": "openTerminal",
+          "terminalId": "Run"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "dotnet run --project .\\HelloWorldApp",
+          "terminalId": "Run"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:5001"
+        }
+      ]
+    },
+    {
+      "id": "demo-mktqt0xj-4ylt",
       "title": "Close browser",
       "steps": [
         {
