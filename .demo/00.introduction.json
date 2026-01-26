@@ -1,0 +1,28 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "00.Introduction",
+  "description": "",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mkv98qlo-9xi6",
+      "title": "Title Slide",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/00 - Title.md"
+        }
+      ]
+    },
+    {
+      "id": "demo-mkv99kjb-z3db",
+      "title": "Indroduction Slides",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/01 - Introduction.md"
+        }
+      ]
+    }
+  ]
+}

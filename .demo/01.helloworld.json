@@ -5,7 +5,17 @@
   "version": 2,
   "demos": [
     {
-      "id": "demo-mktlz8u5-jgtn",
+      "id": "demo-mkvjdqak-vozo",
+      "title": "Hello World Title",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/01A - HelloWorldTitle.md"
+        }
+      ]
+    },
+    {
+      "id": "demo-mkv9ucbq-dgj8",
       "title": "Create a web application",
       "steps": [
         {
@@ -31,7 +41,7 @@
       ]
     },
     {
-      "id": "demo-mktmtu3h-xgku",
+      "id": "demo-mkv9ue3w-wh2z",
       "title": "With an endpoint",
       "steps": [
         {
@@ -43,7 +53,7 @@
       ]
     },
     {
-      "id": "demo-mktmvn0t-60n1",
+      "id": "demo-mkv9uh02-ker0",
       "title": "Run Hello World",
       "steps": [
         {
@@ -70,7 +80,7 @@
       ]
     },
     {
-      "id": "demo-mktn2gu2-bbp7",
+      "id": "demo-mkv9uiuj-6e78",
       "title": "Close browser",
       "steps": [
         {
@@ -83,7 +93,7 @@
       ]
     },
     {
-      "id": "demo-mktnzrmm-erol",
+      "id": "demo-mkv9ukxz-3gyw",
       "title": "Demo 5",
       "steps": [
         {
@@ -109,7 +119,7 @@
       ]
     },
     {
-      "id": "demo-mktoep36-smst",
+      "id": "demo-mkv9uoc9-on4u",
       "title": "Demo 6",
       "steps": [
         {
@@ -122,7 +132,7 @@
       ]
     },
     {
-      "id": "demo-mktokzxf-3vlo",
+      "id": "demo-mkv9uqrk-z0c5",
       "title": "Demo 7",
       "steps": [
         {
@@ -142,7 +152,7 @@
       ]
     },
     {
-      "id": "demo-mktour6h-ui1g",
+      "id": "demo-mkv9ut7w-7b7o",
       "title": "Run Hello World",
       "steps": [
         {
@@ -164,7 +174,7 @@
       ]
     },
     {
-      "id": "demo-mktoutby-g0ix",
+      "id": "demo-mkv9uvqi-2n6n",
       "title": "Close browser",
       "steps": [
         {
@@ -177,7 +187,7 @@
       ]
     },
     {
-      "id": "demo-mktpltf5-f9z9",
+      "id": "demo-mkv9ux6l-v93x",
       "title": "Realistic Page 1",
       "steps": [
         {
@@ -204,7 +214,7 @@
       "description": "Compose functions to template pages"
     },
     {
-      "id": "demo-mktpy1ub-9lho",
+      "id": "demo-mkv9uyut-zvfr",
       "title": "Realistic Page 2",
       "steps": [
         {
@@ -227,7 +237,7 @@
       "description": "Header and Footer"
     },
     {
-      "id": "demo-mktq1r3h-furw",
+      "id": "demo-mkv9v176-ke2z",
       "title": "Realistic Page 3",
       "steps": [
         {
@@ -247,7 +257,7 @@
       ]
     },
     {
-      "id": "demo-mktq8eja-1w11",
+      "id": "demo-mkv9v3b1-sn84",
       "title": "Realistic Page 4",
       "steps": [
         {
@@ -274,7 +284,7 @@
       ]
     },
     {
-      "id": "demo-mktqk16g-8tbl",
+      "id": "demo-mkv9v509-tu7t",
       "title": "Realistic Page 5",
       "steps": [
         {
@@ -302,7 +312,7 @@
       "description": "Content as a function"
     },
     {
-      "id": "demo-mktqwebx-nufs",
+      "id": "demo-mkv9v77g-a6bo",
       "title": "Realistic Page 6",
       "steps": [
         {
@@ -317,7 +327,7 @@
       "description": "Use static"
     },
     {
-      "id": "demo-mktqsxug-rodc",
+      "id": "demo-mkv9va1c-6jff",
       "title": "Run Realistic Hello World",
       "steps": [
         {
@@ -339,7 +349,7 @@
       ]
     },
     {
-      "id": "demo-mktqt0xj-4ylt",
+      "id": "demo-mkv9vcoz-7iz2",
       "title": "Close browser",
       "steps": [
         {
