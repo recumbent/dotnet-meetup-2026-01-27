@@ -1,0 +1,28 @@
+{
+  "$schema": "https://demotime.show/demo-time.schema.json",
+  "title": "99.Closing",
+  "description": "Closing thoughts",
+  "version": 2,
+  "demos": [
+    {
+      "id": "demo-mkvklc5p-fwcg",
+      "title": "Summary slides",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/99 - 00 Summary.md"
+        }
+      ]
+    },
+    {
+      "id": "demo-mkvkm4dr-q02u",
+      "title": "Resources slide",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/99 - 01 Resources.md"
+        }
+      ]
+    }
+  ]
+}

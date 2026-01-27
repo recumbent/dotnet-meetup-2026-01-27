@@ -167,8 +167,18 @@
       ]
     },
     {
+      "id": "demo-mkwbo9cf-5ggf",
+      "title": "Stop Aspire",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/Stop Aspire.md"
+        }
+      ]
+    },
+    {
       "id": "demo-mktupbko-cy4r",
-      "title": "Add product page",
+      "title": "Add paged",
       "steps": [
         {
           "action": "insert",
@@ -233,6 +243,16 @@
           "action": "openWebsite",
           "url": "https://localhost:17060/",
           "openInVSCode": false
+        }
+      ]
+    },
+    {
+      "id": "demo-mkwbp63y-vokt",
+      "title": "Stop Aspire Again",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/Stop Aspire.md"
         }
       ]
     }

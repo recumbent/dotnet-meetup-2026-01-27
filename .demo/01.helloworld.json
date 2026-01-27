@@ -74,6 +74,9 @@
           "terminalId": "Run"
         },
         {
+          "action": "waitForInput"
+        },
+        {
           "action": "openWebsite",
           "url": "https://localhost:5001"
         }
@@ -166,6 +169,9 @@
           "action": "executeTerminalCommand",
           "command": "dotnet run --project .\\HelloWorldApp",
           "terminalId": "Run"
+        },
+        {
+          "action": "waitForInput"
         },
         {
           "action": "openWebsite",
@@ -341,6 +347,10 @@
           "action": "executeTerminalCommand",
           "command": "dotnet run --project .\\HelloWorldApp",
           "terminalId": "Run"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for app to spin up"
         },
         {
           "action": "openWebsite",
