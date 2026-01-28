@@ -1,14 +1,18 @@
 ---
 theme: default
-layout: introduction
+layout: intro
 ---
 
 # Adding data
 
 ---
+layout: intro
+---
 
 # MongoDB
 
+---
+layout: intro
 ---
 
 # Aspire

@@ -5,9 +5,23 @@
   "version": 2,
   "demos": [
     {
+      "id": "demo-mkws7wb2-btw3",
+      "title": "Working with data slides",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/03 - 00 WorkingWithData.md"
+        }
+      ]
+    },
+    {
       "id": "demo-mktsijxi-bpyw",
       "title": "Clean start",
       "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/03 - 01 BulkUpdateTitle.md"
+        },
         {
           "action": "closeAll"
         },

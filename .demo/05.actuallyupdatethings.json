@@ -237,6 +237,16 @@
       ]
     },
     {
+      "id": "demo-mkwstxag-zdkx",
+      "title": "Stop Aspire",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/Stop Aspire.md"
+        }
+      ]
+    },
+    {
       "id": "demo-mktyww4x-5tz8",
       "title": "Change to update field",
       "steps": [
@@ -321,6 +331,16 @@
           "action": "openWebsite",
           "url": "https://localhost:17060/",
           "openInVSCode": false
+        }
+      ]
+    },
+    {
+      "id": "demo-mkwsuqkq-8gza",
+      "title": "Stop Aspire (Copy)",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/Stop Aspire.md"
         }
       ]
     }

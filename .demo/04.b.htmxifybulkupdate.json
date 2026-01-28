@@ -4,6 +4,16 @@
   "version": 2,
   "demos": [
     {
+      "id": "demo-mkwsjal8-jy99",
+      "title": "Title Slide",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/04 - HTMX.md"
+        }
+      ]
+    },
+    {
       "id": "demo-mktvqn75-tac0",
       "title": "Clean Start",
       "steps": [
@@ -122,6 +132,16 @@
       ]
     },
     {
+      "id": "demo-mkwskype-c09c",
+      "title": "Stop Aspire",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/Stop Aspire.md"
+        }
+      ]
+    },
+    {
       "id": "demo-mktwn3z8-4t5i",
       "title": "Better product row",
       "steps": [
@@ -187,7 +207,17 @@
           "action": "openWebsite",
           "url": "https://localhost:17060/",
           "openInVSCode": false
-        }        
+        }
+      ]
+    },
+    {
+      "id": "demo-mkwslluu-yroc",
+      "title": "Stop Aspire again",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/Stop Aspire.md"
+        }
       ]
     }
   ]

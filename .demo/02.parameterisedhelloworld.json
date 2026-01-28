@@ -5,6 +5,16 @@
   "version": 2,
   "demos": [
     {
+      "id": "demo-mkws3wb7-dymt",
+      "title": "Next Hello World Title",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/01B - HelloWorldTitle.md"
+        }
+      ]
+    },
+    {
       "id": "demo-mktriite-6p2y",
       "title": "Reset to known",
       "steps": [
@@ -113,6 +123,10 @@
           "action": "executeTerminalCommand",
           "command": "dotnet run --project .\\HelloWorldApp",
           "terminalId": "Run"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for app to start"
         },
         {
           "action": "openWebsite",

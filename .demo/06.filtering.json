@@ -5,6 +5,16 @@
   "version": 2,
   "demos": [
     {
+      "id": "demo-mkwspmbw-obqa",
+      "title": "Title Slide",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/06 - 01 FilteringTitle.md"
+        }
+      ]
+    },
+    {
       "id": "demo-mktzwphf-k4gc",
       "title": "Clean Start",
       "steps": [
@@ -192,6 +202,40 @@
           "content": "        post \"/filter\" (filterHandler database)\n    ]",
           "position": "308",
           "highlightWholeLine": true
+        }
+      ]
+    },
+    {
+      "id": "demo-mkwsxh2m-2w2z",
+      "title": "Run update to filter",
+      "steps": [
+        {
+          "action": "openTerminal",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "aspire run",
+          "terminalId": "BulkUpdate"
+        },
+        {
+          "action": "waitForInput",
+          "message": "Wait for aspire"
+        },
+        {
+          "action": "openWebsite",
+          "url": "https://localhost:17060/",
+          "openInVSCode": false
+        }
+      ]
+    },
+    {
+      "id": "demo-mkwsxj1n-u3cn",
+      "title": "Stop Aspire",
+      "steps": [
+        {
+          "action": "openSlide",
+          "path": ".demo/slides/Stop Aspire.md"
         }
       ]
     }
